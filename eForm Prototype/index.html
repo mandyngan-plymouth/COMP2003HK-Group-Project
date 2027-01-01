@@ -1,0 +1,217 @@
+<!--
+  ====================================================================
+  File: index.html
+  Project: COMP2003HK - Group Project
+  Team / Author: Mandy Ngan Man Tik - Group 2
+  Date: 2027-01-01
+  Description: Elder-friendly 4-step Seller eForm to Buyer Homepage
+               prototype ("Granny Fong's Organic Farm").
+
+  AI Usage & Academic Attribution (COMP2003HK - Partnered Work / P1):
+  - Generative AI Tool: openAI
+  - Purpose of AI Assistance:
+    * A1 (Idea Generation): Explored elder-friendly eForm UX flow.
+    * A6 (Solution Architecture & Design): Aligned layout and theme
+      variables with "B01 · Buyer _ Homepage.jpg" design.
+    * A7 (Coding Assistance): Drafted initial HTML/CSS/JS boilerplate.
+  - Student Review & Adaptation:
+    Reviewed, split into modular files (HTML/CSS/JS), and adapted by
+    the team for COMP2003HK interim demonstration.
+  ====================================================================
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neighbourly · Granny Fong's Organic Farm Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Demo Bar for Quick Presentation Switching -->
+  <div class="demo-bar">
+    <div><strong>Theme Creator eForm Prototype</strong> | User-Friendly eForm → Auto-Generated Storefront Generator</div>
+    <div class="demo-bar-btns">
+      <button class="demo-chip active" onclick="applyTheme('fresh', this)">Fresh Garden</button>
+      <button class="demo-chip" onclick="applyTheme('wood', this)">Warm Wood</button>
+      <button class="demo-chip" onclick="applyTheme('minimal', this)">Minimal Eco</button>
+      <button class="demo-chip" id="toggleViewBtn" onclick="toggleView()">Preview Storefront</button>
+    </div>
+  </div>
+
+  <!-- Shared Header (matching B01 · Buyer _ Homepage.jpg) -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-name">Neighbourly</div>
+      <div class="brand-sub">LOCAL GOOD, TOGETHER.</div>
+    </div>
+    <div class="nav-links">
+      <span onclick="showBuyer()">Market</span>
+      <span onclick="alert('AI helper: Ask about recipes, organic produce, or local makers!')">AI helper</span>
+      <span onclick="showForm()">Seller eForm</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="showForm()">Edit eForm</button>
+      <button class="btn-primary">Cart · 1</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: User-Friendly eForm -->
+  <main id="formView" class="container">
+    <div class="eform-header">
+      <h1>Create Your Shop in 4 Easy Steps</h1>
+      <p>Simply tap the options below and let AI draft your story and enhance your photos.</p>
+    </div>
+
+    <!-- Step 1: Shop Name & Category -->
+    <section class="step-card">
+      <div class="step-title"><span class="step-num">1</span> Shop Name &amp; Category</div>
+      <div style="margin-bottom: 14px;">
+        <label for="shopNameInput" style="font-weight: 600; margin-right: 10px;">Shop Name:</label>
+        <input id="shopNameInput" class="shop-input" type="text" value="Granny Fong's Organic Farm" />
+      </div>
+      <div class="grid-3">
+        <button class="choice-btn selected" onclick="selectType(this, 'organic')">🥬 Organic Farm / Family Grower</button>
+        <button class="choice-btn" onclick="selectType(this, 'craft')">🧺 Handmade / Eco Craft</button>
+        <button class="choice-btn" onclick="selectType(this, 'food')">🍯 Homemade Food &amp; Preserves</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Key Selling Points -->
+    <section class="step-card">
+      <div class="step-title"><span class="step-num">2</span> Key Selling Points (Choose any)</div>
+      <div class="grid-3">
+        <button class="choice-btn selected" onclick="toggleFeature(this, '100% pesticide-free & natural organic')">🌱 Pesticide-free &amp; organic</button>
+        <button class="choice-btn selected" onclick="toggleFeature(this, 'Freshly harvested every morning')">☀️ Harvested fresh daily</button>
+        <button class="choice-btn selected" onclick="toggleFeature(this, 'Family-grown with care for local neighbours')">❤️ Family-grown with care</button>
+        <button class="choice-btn" onclick="toggleFeature(this, 'Made with eco-friendly recycled materials')">♻️ Eco recycled materials</button>
+        <button class="choice-btn" onclick="toggleFeature(this, 'Perfect for healthy soups & salads')">🍲 Great for soups &amp; salads</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Pick Your Shop Theme -->
+    <section class="step-card">
+      <div class="step-title"><span class="step-num">3</span> Pick Your Shop Theme</div>
+      <div class="grid-3">
+        <button class="choice-btn selected" data-theme="fresh" onclick="pickThemeCard(this, 'fresh')">🌿 Fresh Garden</button>
+        <button class="choice-btn" data-theme="wood" onclick="pickThemeCard(this, 'wood')">🪵 Warm Wood</button>
+        <button class="choice-btn" data-theme="minimal" onclick="pickThemeCard(this, 'minimal')">🤍 Minimal Eco</button>
+      </div>
+    </section>
+
+    <!-- Step 4: AI Photo Enhancement Preview -->
+    <section class="step-card">
+      <div class="step-title"><span class="step-num">4</span> AI Photo Enhancement Preview</div>
+      <p style="font-size: 14px; color: var(--muted); margin-bottom: 12px;">
+        Auto-brightening, background cleanup, and colour enhancement turn everyday phone snapshots into listing-ready product photos.
+      </p>
+      <div class="grid-2">
+        <div class="photo-box">
+          <div class="photo-label"><span>Before (Raw Phone Photo)</span><span>Dim lighting</span></div>
+          <img class="photo-before" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=60" alt="Before enhancement" />
+        </div>
+        <div class="photo-box">
+          <div class="photo-label"><span>After (AI Enhanced)</span><span>✓ Applied automatically</span></div>
+          <img class="photo-after" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" alt="After enhancement" />
+        </div>
+      </div>
+    </section>
+
+    <div class="generate-wrap">
+      <button class="btn-generate" onclick="buildStorefront()">✨ Generate My Shop</button>
+    </div>
+  </main>
+
+  <!-- VIEW 2: Auto-Generated Buyer Homepage -->
+  <section id="buyerView" class="buyer-wrap hidden">
+    <div class="hero-banner">
+      <div class="hero-content">
+        <div class="hero-tag" id="shopTagline">Local roots. Real care. · Granny Fong's Organic Farm</div>
+        <h1 class="hero-title" id="shopHeadline">Fresh finds.<br>Local hearts.</h1>
+        <p class="hero-subtitle">Meet your local farmers<br>and independent makers.</p>
+        <ul class="hero-bullets" id="sellingPointsList"></ul>
+        <div>
+          <button class="btn-primary" onclick="document.getElementById('picksSection').scrollIntoView({behavior:'smooth'})">Shop now ↓</button>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <img class="photo-after" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=80" alt="Fresh organic vegetables" />
+      </div>
+    </div>
+
+    <!-- Search & AI Helper Bar -->
+    <div class="search-section">
+      <div class="search-row">
+        <input class="search-input" type="text" placeholder="Search products, farms or makers" />
+        <button class="btn-primary" onclick="alert('AI helper: Find the freshest local picks for your dinner tonight!')">AI helper</button>
+        <button class="btn-outline" onclick="alert('Search by photo: Snap a photo to discover similar local products.')">Search by photo</button>
+      </div>
+      <div class="filter-row">
+        <div class="filter-cats">
+          <span class="active">All products</span>
+          <span>Fruit &amp; veg</span>
+          <span>Handmade</span>
+          <span>Home &amp; living</span>
+        </div>
+        <div style="color: var(--muted); font-size: 13px;">Filters: $0–200 · In stock</div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="picksSection" class="section-head">
+      <h2>This week's local picks</h2>
+      <span>Fresh from the farm. Made with care.</span>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80" alt="Local bok choy" />
+        <div class="product-body">
+          <div class="product-title">Local bok choy</div>
+          <div class="product-meta"><span class="shopNameText">Granny Fong's Organic Farm</span> · Yuen Long · In stock</div>
+          <div class="product-price">HK$ 28 / 500g</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80" alt="Handmade ceramic mug" />
+        <div class="product-body">
+          <div class="product-title">Handmade ceramic mug</div>
+          <div class="product-meta">Clay &amp; Care · Tai Po · In stock</div>
+          <div class="product-price">HK$ 128 / mug</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=600&q=80" alt="Seasonal veg basket" />
+        <div class="product-body">
+          <div class="product-title">Seasonal veg basket</div>
+          <div class="product-meta"><span class="shopNameText">Granny Fong's Organic Farm</span> · Yuen Long · 8 left</div>
+          <div class="product-price">HK$ 88 / basket</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seller Story -->
+    <div class="story-card">
+      <div class="story-text">
+        <h3>Shop Story</h3>
+        <p id="shopStory"></p>
+      </div>
+      <div class="trust-badge">
+        🛡️ Verified Local · Secure Checkout<br>
+        <span style="font-weight:400; color: var(--muted);">Demo only / No real payments</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div>Neighbourly / Supporting local people and their craft.</div>
+    <div>English · Easy-to-read text · Demo only / No real payments</div>
+  </footer>
+
+  <!-- Link JavaScript file -->
+  <script src="app.js"></script>
+</body>
+</html>
